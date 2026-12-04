@@ -5,10 +5,16 @@ import { useEffect, useRef } from 'react';
 interface Props {
   abierto: boolean;
   onCerrar: () => void;
+  titulo?: string;
+  mensaje?: string;
 }
 
 // Animación que aparece cuando la ESP32 registra la asistencia del alumno.
-export default function AsistenciaExito({ abierto, onCerrar }: Readonly<Props>) {
+export default function AsistenciaExito({
+  abierto, onCerrar,
+  titulo = '¡Asistencia registrada!',
+  mensaje = 'Ya quedó guardada tu asistencia de hoy. ¡A entrenar!',
+}: Readonly<Props>) {
   // Se guarda en un ref para que el temporizador no se reinicie cada vez que
   // la página se vuelve a pintar (la cuenta regresiva re-renderiza cada segundo).
   const cerrar = useRef(onCerrar);
@@ -37,8 +43,8 @@ export default function AsistenciaExito({ abierto, onCerrar }: Readonly<Props>) 
           <circle className="gx-att-success-ring" cx="48" cy="48" r="42" />
           <path className="gx-att-success-tick" d="M29 49.5 L42.5 63 L68 35" />
         </svg>
-        <h2>¡Asistencia registrada!</h2>
-        <p>Ya quedó guardada tu asistencia de hoy. ¡A entrenar!</p>
+        <h2>{titulo}</h2>
+        <p>{mensaje}</p>
       </div>
     </div>
   );

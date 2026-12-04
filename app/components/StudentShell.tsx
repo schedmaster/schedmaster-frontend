@@ -7,7 +7,7 @@ import ThemeToggle from './ThemeToggle';
 import BrandLogo from './BrandLogo';
 
 const TABS = [
-  { href: '/asistencia', label: 'Asistencia', icon: CalendarCheck2, paths: ['/asistencia'] },
+  { href: '/asistencia', label: 'Asistencia', icon: CalendarCheck2, paths: ['/asistencia', '/asistencia/pruebas'] },
   { href: '/anuncios', label: 'Inicio', icon: House, paths: ['/anuncios'] },
   { href: '/convocatorias', label: 'Gym', icon: Dumbbell, paths: ['/convocatorias'] },
   { href: '/rutinas', label: 'Rutinas', icon: NotebookPen, paths: ['/rutinas', '/mis-rutinas'] },
@@ -15,6 +15,10 @@ const TABS = [
 ];
 
 const SECTION_TABS = {
+  asistencia: [
+    { href: '/asistencia', label: 'Mi asistencia' },
+    { href: '/asistencia/pruebas', label: 'Pruebas' },
+  ],
   rutinas: [
     { href: '/rutinas', label: 'Explorar rutinas' },
     { href: '/mis-rutinas', label: 'Mis rutinas' },
@@ -23,9 +27,11 @@ const SECTION_TABS = {
 
 export default function StudentShell() {
   const pathname = usePathname();
-  const section = SECTION_TABS.rutinas.some(tab => tab.href === pathname)
-    ? SECTION_TABS.rutinas
-    : null;
+  const section = SECTION_TABS.asistencia.some(tab => tab.href === pathname)
+    ? SECTION_TABS.asistencia
+    : SECTION_TABS.rutinas.some(tab => tab.href === pathname)
+      ? SECTION_TABS.rutinas
+      : null;
 
   return (
     <header className="gx-app-topbar">
