@@ -1,10 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X, Send } from "lucide-react";
+import Link from "next/link";
+import { X, Send, LockKeyhole } from "lucide-react";
 import { loadExerciseIndex, findExercisesInText, extractExerciseTags, CURATED_EXERCISES, type ExerciseEntry } from "../lib/exerciseSearch";
 import ExerciseCard from "./ExerciseCard";
 import ChatMascot from "./ChatMascot";
+import { getToken } from "../lib/api";
+
+// El bot solo se puede usar con sesión iniciada (token + usuario guardados por el login).
+function tieneSesion() {
+  try {
+    return Boolean(getToken() && localStorage.getItem("user"));
+  } catch {
+    return false;
+  }
+}
 
 type ChatMessage = {
   sender: "user" | "bot";
@@ -17,6 +28,7 @@ export default function ChatBot() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [logueado, setLogueado] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   // Generamos un ID temporal único al iniciar el componente.
@@ -26,12 +38,12 @@ export default function ChatBot() {
   // no tener que esperar la descarga cuando llegue la primera respuesta de la IA.
   const exerciseIndexRef = useRef<ExerciseEntry[] | null>(null);
   useEffect(() => {
-    if (isOpen && !exerciseIndexRef.current) {
+    if (isOpen && logueado && !exerciseIndexRef.current) {
       loadExerciseIndex().then((index) => {
         exerciseIndexRef.current = index;
       });
     }
-  }, [isOpen]);
+  }, [isOpen, logueado]);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
@@ -39,6 +51,10 @@ export default function ChatBot() {
 
   const sendMessage = async () => {
     if (!input.trim()) return;
+    if (!tieneSesion()) {
+      setLogueado(false);
+      return;
+    }
 
     setMessages((prev) => [...prev, { sender: "user", text: input }]);
     setInput("");
@@ -102,6 +118,13 @@ export default function ChatBot() {
             </button>
           </div>
 
+          {!logueado ? (
+            <div className="gx-chat-body gx-chat-locked">
+              <span className="gx-chat-locked-icon"><LockKeyhole size={22} /></span>
+              <p>Debes iniciar sesión para poder usar el chatbot</p>
+              <Link href="/login" className="gx-chat-locked-btn" onClick={() => setIsOpen(false)}>Iniciar sesión</Link>
+            </div>
+          ) : (<>
           <div className="gx-chat-body" ref={bodyRef}>
             {messages.length === 0 && (
               <div className="gx-chat-empty">
@@ -156,13 +179,17 @@ export default function ChatBot() {
               <Send size={16} />
             </button>
           </div>
+          </>)}
         </div>
       )}
 
       <button
         type="button"
         className="gx-chat-fab"
-        onClick={() => setIsOpen((v) => !v)}
+        onClick={() => {
+          setLogueado(tieneSesion());
+          setIsOpen((v) => !v);
+        }}
         aria-label={isOpen ? "Cerrar asistente" : "Abrir asistente"}
         title="Asistente SchedMaster"
       >

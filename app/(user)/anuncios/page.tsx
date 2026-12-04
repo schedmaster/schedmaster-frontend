@@ -3,6 +3,7 @@
 import { Megaphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import StudentShell from '../../components/StudentShell';
+import AsistenciaBanner from '../../components/AsistenciaBanner';
 import Reveal from '../../components/Reveal';
 import { gxFontClass } from '../../styles/fonts';
 import { apiFetch } from '../../lib/api';
@@ -31,13 +32,15 @@ export default function HomeUserPage() {
   useEffect(() => {
     apiFetch('/anuncios')
       .then(res => res.json())
-      .then(data => setAnuncios(data))
+      .then(data => setAnuncios(Array.isArray(data) ? data : []))
       .catch(err => console.error(err));
   }, []);
 
   return (
     <div className={`gx-scope gx-app ${gxFontClass}`}>
       <StudentShell />
+
+      <div className="gx-att-banner-wrap"><AsistenciaBanner /></div>
 
       <section className="gx-app-hero">
         <h1>Tablón del <span className="gx-grad-text">gimnasio</span></h1>
