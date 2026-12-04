@@ -2,22 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Dumbbell, House, NotebookPen, User } from 'lucide-react';
+import { BookOpen, CalendarCheck2, Dumbbell, House, NotebookPen, User } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import BrandLogo from './BrandLogo';
 
 const TABS = [
+  { href: '/asistencia', label: 'Asistencia', icon: CalendarCheck2, paths: ['/asistencia'] },
   { href: '/anuncios', label: 'Inicio', icon: House, paths: ['/anuncios'] },
-  { href: '/convocatorias', label: 'Gym', icon: Dumbbell, paths: ['/convocatorias', '/mis-asistencias'] },
+  { href: '/convocatorias', label: 'Gym', icon: Dumbbell, paths: ['/convocatorias'] },
   { href: '/rutinas', label: 'Rutinas', icon: NotebookPen, paths: ['/rutinas', '/mis-rutinas'] },
   { href: '/biblioteca-ejercicios', label: 'Ejercicios', icon: BookOpen, paths: ['/biblioteca-ejercicios'] },
 ];
 
 const SECTION_TABS = {
-  gym: [
-    { href: '/convocatorias', label: 'Convocatorias' },
-    { href: '/mis-asistencias', label: 'Mis asistencias' },
-  ],
   rutinas: [
     { href: '/rutinas', label: 'Explorar rutinas' },
     { href: '/mis-rutinas', label: 'Mis rutinas' },
@@ -26,11 +23,9 @@ const SECTION_TABS = {
 
 export default function StudentShell() {
   const pathname = usePathname();
-  const section = SECTION_TABS.gym.some(tab => tab.href === pathname)
-    ? SECTION_TABS.gym
-    : SECTION_TABS.rutinas.some(tab => tab.href === pathname)
-      ? SECTION_TABS.rutinas
-      : null;
+  const section = SECTION_TABS.rutinas.some(tab => tab.href === pathname)
+    ? SECTION_TABS.rutinas
+    : null;
 
   return (
     <header className="gx-app-topbar">

@@ -276,3 +276,37 @@
   .gx-chat-fab { width: 58px; height: 58px; }
   .gx-chat-window { width: calc(100vw - 28px); height: min(70vh, 520px); }
 }
+
+/* Chat bloqueado: sin sesión iniciada */
+.gx-chat-locked {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 200px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.gx-chat-locked p { margin: 0; font-weight: 700; color: var(--gx-text, #0e1626); line-height: 1.45; }
+.gx-chat-locked-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--gx-surface, #fff);
+  color: var(--gx-blue-500, #00a4e0);
+}
+.gx-chat-locked-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--gx-grad-brand, #00a4e0);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}

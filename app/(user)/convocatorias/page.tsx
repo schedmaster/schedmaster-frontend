@@ -116,7 +116,7 @@ export default function ConvocatoriasPage() {
           <p>Consulta los periodos abiertos y solicita los días y el horario que prefieres.</p>
         </div>
         {error && <div className="gx-conv-alert" role="alert">{error}</div>}
-        {activeGym && <div className="gx-conv-access"><CheckCircle2 size={20} /><span>Tu acceso al gym está vigente en <strong>{activeGym.periodo.nombre_periodo}</strong>.</span><Link href="/mis-asistencias">Ver asistencias <ArrowRight size={15} /></Link></div>}
+        {activeGym && <div className="gx-conv-access"><CheckCircle2 size={20} /><span>Tu acceso al gym está vigente en <strong>{activeGym.periodo.nombre_periodo}</strong>.</span><Link href="/asistencia">Registrar asistencia <ArrowRight size={15} /></Link></div>}
         {loading ? <p className="gx-conv-muted">Cargando convocatorias…</p> : (
           <>
             {periodos.length === 0 && <section className="gx-card gx-conv-empty"><CalendarDays size={28}/><h2>Sin convocatoria abierta</h2><p>Tu cuenta sigue disponible. Puedes consultar anuncios, usar el chatbot y crear rutinas mientras se publica la siguiente.</p></section>}

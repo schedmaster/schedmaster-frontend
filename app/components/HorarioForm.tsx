@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import AlertModal from './AlertModal';
+import { apiFetch } from '../lib/api';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 
 const HorarioForm = () => {
   const [formData, setFormData] = useState({
@@ -33,9 +33,8 @@ const HorarioForm = () => {
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${API_URL}/horarios/crear`, {
+      const response = await apiFetch('/horarios/crear', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
       if (response.ok) {
